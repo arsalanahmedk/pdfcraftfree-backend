@@ -1,0 +1,13 @@
+# Render deploy for the PDFCraftFree backend (free tier compatible).
+# In the Render dashboard: New -> Web Service -> connect this repo,
+# choose Docker, and set the environment variable below after the
+# domain is live. Do NOT deploy with ALLOWED_ORIGINS=* in production.
+services:
+  - type: web
+    name: pdfcraftfree-backend
+    env: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: ALLOWED_ORIGINS
+        value: https://pdfcraftfree.com
